@@ -6,35 +6,28 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#f4f7f5" />
+    <meta name="theme-color" content="#f4f7ff" />
     <title>My Money Plan</title>
 
     <style>
       :root {
-        color-scheme: light;
-        --bg: #f0f7ff;
-        --surface: #ffffff;
-        --ink: #172b4d;
-        --muted: #7186a3;
-        --line: #dfeaf5;
-        --green: #2583d8;
-        --green-dark: #1765ad;
-        --mint: #e3f2ff;
-        --blue: #eaf5ff;
-        --blue-ink: #315a80;
-        --amber: #fff4dc;
-        --amber-ink: #94630a;
-        --red: #b34a4a;
-        --shadow: 0 8px 28px rgba(35, 91, 145, 0.08);
-        --radius: 22px;
+        --bg: #f4f7ff;
+        --card: #ffffff;
+        --ink: #263653;
+        --muted: #8290a8;
+        --line: #e7ecf5;
+        --blue: #6b91df;
+        --blue-light: #edf3ff;
+        --green: #53a88a;
+        --green-light: #eaf7f1;
+        --pink-light: #fff0f4;
+        --orange-light: #fff6e8;
+        --shadow: 0 5px 20px rgba(55, 79, 130, 0.06);
+        --radius: 18px;
       }
 
       * {
         box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
       }
 
       body {
@@ -46,7 +39,6 @@
           -apple-system,
           "Segoe UI",
           sans-serif;
-        -webkit-font-smoothing: antialiased;
       }
 
       button,
@@ -56,315 +48,185 @@
 
       .app {
         width: min(100%, 620px);
-        margin: 0 auto;
-        padding: calc(18px + env(safe-area-inset-top)) 16px
-          calc(34px + env(safe-area-inset-bottom));
+        margin: auto;
+        padding: 22px 15px 35px;
       }
 
-      .topbar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        margin: 4px 2px 18px;
-      }
-
-      .brand {
+      header {
         display: flex;
         align-items: center;
         gap: 12px;
-        min-width: 0;
+        margin: 5px 2px 20px;
       }
 
       .logo {
-        width: 48px;
-        height: 48px;
-        flex: 0 0 48px;
-        border-radius: 17px;
+        width: 45px;
+        height: 45px;
+        border-radius: 15px;
         display: grid;
         place-items: center;
-        background: linear-gradient(145deg, #dceeff, #b9dcff);
-        color: #1765ad;
-        font-size: 25px;
-        font-weight: 800;
-        box-shadow: inset 0 0 0 1px rgba(37, 131, 216, 0.08);
+        background: #e2ebff;
+        color: #5278c8;
+        font-size: 23px;
       }
 
       h1 {
         font-size: 20px;
-        line-height: 1.2;
         margin: 0;
-        font-weight: 800;
-        letter-spacing: -0.5px;
       }
 
-      .sub {
-        font-size: 12px;
+      .subtitle {
         color: var(--muted);
-        margin-top: 4px;
-      }
-
-      .today {
         font-size: 11px;
-        color: var(--green-dark);
-        background: var(--mint);
-        padding: 7px 10px;
-        border-radius: 99px;
-        font-weight: 700;
-        white-space: nowrap;
+        margin-top: 3px;
       }
 
-      .hero {
-        position: relative;
-        overflow: hidden;
-        background: linear-gradient(
-          135deg,
-          #164a78 0%,
-          #1765ad 55%,
-          #2583d8 100%
-        );
-        color: #fff;
-        border-radius: 26px;
-        padding: 22px 20px 19px;
-        box-shadow: 0 14px 32px rgba(35, 91, 145, 0.18);
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 16px;
+        box-shadow: var(--shadow);
+        margin-bottom: 13px;
       }
 
-      .hero:after {
-        content: "฿";
-        position: absolute;
-        right: 13px;
-        top: -30px;
-        font-size: 150px;
-        line-height: 1;
-        font-weight: 900;
-        color: rgba(255, 255, 255, 0.055);
-        pointer-events: none;
+      .debt-card {
+        background: linear-gradient(135deg, #5279c6, #83a4e9);
+        color: white;
+        border: 0;
+        padding: 20px;
       }
 
-      .hero-label {
-        position: relative;
+      .debt-label {
         font-size: 12px;
-        color: #d5eaff;
-        font-weight: 600;
+        opacity: 0.9;
       }
 
-      .hero-amount {
-        position: relative;
-        font-size: clamp(32px, 8vw, 42px);
-        line-height: 1.15;
+      .debt-number {
+        font-size: 36px;
         font-weight: 850;
-        letter-spacing: -1.3px;
-        margin: 7px 0 18px;
+        margin: 5px 0 13px;
         font-variant-numeric: tabular-nums;
       }
 
       .progress {
-        height: 10px;
-        background: rgba(255, 255, 255, 0.19);
-        border-radius: 99px;
+        height: 9px;
+        background: #ffffff45;
+        border-radius: 20px;
         overflow: hidden;
       }
 
-      .progress > div {
+      .progress-bar {
         height: 100%;
         width: 0;
-        background: linear-gradient(90deg, #7cc8ff, #d2edff);
-        border-radius: 99px;
-        transition: width 0.25s;
+        background: #d8f6e9;
+        border-radius: 20px;
+        transition: width 0.2s;
       }
 
-      .progress-meta {
+      .debt-info {
         display: flex;
         justify-content: space-between;
         gap: 10px;
-        margin-top: 9px;
-        color: #d9edff;
         font-size: 11px;
+        margin-top: 8px;
+        opacity: 0.95;
       }
 
-      .hero-foot {
-        display: flex;
-        align-items: center;
-        gap: 7px;
-        margin-top: 17px;
-        font-size: 11px;
-        color: #d9edff;
+      h2 {
+        font-size: 15px;
+        margin: 0 0 5px;
       }
 
-      .pulse {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: #8ed3ff;
-        box-shadow: 0 0 0 4px rgba(142, 211, 255, 0.16);
-      }
-
-      .stats {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 11px;
-        margin: 13px 0 23px;
-      }
-
-      .stat {
-        background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: 19px;
-        padding: 15px;
-        box-shadow: var(--shadow);
-        min-width: 0;
-      }
-
-      .stat-top {
-        display: flex;
-        align-items: center;
-        gap: 7px;
+      .note {
         color: var(--muted);
         font-size: 11px;
-      }
-
-      .stat-icon {
-        width: 27px;
-        height: 27px;
-        display: grid;
-        place-items: center;
-        border-radius: 9px;
-        background: #eaf5ff;
-        font-size: 14px;
-      }
-
-      .stat strong {
-        display: block;
-        font-size: clamp(19px, 5vw, 23px);
-        margin-top: 9px;
-        letter-spacing: -0.5px;
-        font-variant-numeric: tabular-nums;
-      }
-
-      .stat small {
-        display: block;
-        color: var(--muted);
-        font-size: 10px;
-        margin-top: 3px;
+        line-height: 1.65;
+        margin: 5px 0 13px;
       }
 
       .section {
-        margin-top: 24px;
-      }
-
-      .section-heading {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
-        gap: 12px;
-        margin: 0 2px 5px;
+        margin-top: 23px;
       }
 
       .section-title {
-        font-size: 16px;
-        font-weight: 800;
-        margin: 0;
-        letter-spacing: -0.2px;
-      }
-
-      .section-kicker {
-        font-size: 10px;
-        color: var(--green-dark);
-        font-weight: 750;
-        background: var(--mint);
-        padding: 5px 8px;
-        border-radius: 99px;
-        white-space: nowrap;
-      }
-
-      .section-note {
-        font-size: 11px;
-        color: var(--muted);
-        line-height: 1.55;
-        margin: 5px 2px 12px;
-      }
-
-      .month-list {
-        display: grid;
-        gap: 10px;
-      }
-
-      .month {
-        background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: 19px;
-        padding: 15px;
-        box-shadow: var(--shadow);
-      }
-
-      .month-head {
         display: flex;
+        justify-content: space-between;
         align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        margin-bottom: 12px;
+        gap: 8px;
+        margin: 0 2px 5px;
       }
 
-      .month-name {
-        font-size: 14px;
-        font-weight: 800;
-      }
-
-      .pill {
+      .tag {
+        background: var(--blue-light);
+        color: #5577bd;
+        border-radius: 20px;
+        padding: 5px 9px;
         font-size: 10px;
-        font-weight: 750;
-        padding: 6px 10px;
-        border-radius: 99px;
-        background: var(--amber);
-        color: var(--amber-ink);
+        font-weight: 700;
         white-space: nowrap;
       }
 
-      .pill.done {
-        background: var(--mint);
-        color: var(--green-dark);
-      }
-
-      .split {
-        display: flex;
-        justify-content: space-between;
+      .summary-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
         gap: 10px;
-        font-size: 12px;
-        margin: 8px 0;
-        color: #62768e;
+        margin-top: 12px;
       }
 
-      .split b {
-        color: var(--ink);
+      .summary-item {
+        background: #f8faff;
+        border-radius: 13px;
+        padding: 12px;
+      }
+
+      .summary-item span {
+        display: block;
+        color: var(--muted);
+        font-size: 10px;
+      }
+
+      .summary-item strong {
+        display: block;
+        font-size: 19px;
+        margin-top: 4px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 11px;
+      }
+
+      th {
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 650;
+        text-align: left;
+        padding: 9px 5px;
+        background: #f8faff;
+      }
+
+      td {
+        padding: 12px 5px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: middle;
+      }
+
+      tr:last-child td {
+        border-bottom: 0;
+      }
+
+      td.money,
+      th.money {
+        text-align: right;
+        white-space: nowrap;
         font-variant-numeric: tabular-nums;
       }
 
-      .month-total {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        border-top: 1px solid var(--line);
-        padding-top: 12px;
-        margin-top: 12px;
-        gap: 10px;
-      }
-
-      .month-total span {
-        font-size: 11px;
-        color: var(--muted);
-      }
-
-      .month-total strong {
-        font-size: 14px;
-        font-weight: 800;
-      }
-
-      label {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        cursor: pointer;
-        user-select: none;
+      td.check {
+        text-align: center;
+        width: 42px;
       }
 
       input[type="checkbox"] {
@@ -372,15 +234,14 @@
         -webkit-appearance: none;
         width: 21px;
         height: 21px;
-        flex: 0 0 21px;
-        margin: 0;
-        border: 1.7px solid #b9d1e8;
+        border: 1.5px solid #c7d2e5;
         border-radius: 7px;
-        background: #fff;
-        display: grid;
+        background: white;
+        display: inline-grid;
         place-items: center;
         cursor: pointer;
-        transition: 0.15s;
+        vertical-align: middle;
+        margin: 0;
       }
 
       input[type="checkbox"]:checked {
@@ -388,531 +249,617 @@
         border-color: var(--green);
       }
 
-      input[type="checkbox"]:checked:after {
+      input[type="checkbox"]:checked::after {
         content: "✓";
-        color: #fff;
+        color: white;
         font-size: 14px;
-        font-weight: 900;
-        line-height: 1;
-      }
-
-      input[type="checkbox"]:focus-visible,
-      button:focus-visible {
-        outline: 3px solid rgba(37, 131, 216, 0.25);
-        outline-offset: 2px;
-      }
-
-      .check-label {
-        font-size: 11px;
-        font-weight: 700;
-        color: var(--green-dark);
-      }
-
-      .panel {
-        background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: 20px;
-        padding: 15px;
-        box-shadow: var(--shadow);
-      }
-
-      .weekly-row {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        gap: 10px;
-        align-items: center;
-        padding: 12px 0;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .weekly-row:first-child {
-        padding-top: 2px;
-      }
-      .weekly-row:last-child {
-        border-bottom: 0;
-        padding-bottom: 2px;
-      }
-
-      .weekly-title {
-        font-size: 12px;
-        font-weight: 750;
-      }
-
-      .weekly-detail {
-        font-size: 10px;
-        color: var(--muted);
-        margin-top: 4px;
-        line-height: 1.5;
-      }
-
-      .weekly-check {
-        font-size: 10px;
-        color: var(--green-dark);
-        font-weight: 700;
-        white-space: nowrap;
-      }
-
-      .parttime-list {
-        display: grid;
-        gap: 0;
-      }
-
-      .parttime {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-        padding: 11px 0;
-        border-bottom: 1px solid var(--line);
-        font-size: 12px;
-      }
-
-      .parttime:last-child {
-        border-bottom: 0;
-      }
-
-      .parttime strong {
-        font-variant-numeric: tabular-nums;
-      }
-
-      .parttime-label {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-
-      .mini-icon {
-        width: 28px;
-        height: 28px;
-        border-radius: 10px;
-        background: #eaf5ff;
-        display: grid;
-        place-items: center;
-        font-size: 14px;
-      }
-
-      .parttime-check {
-        border-top: 1px solid var(--line);
-        margin-top: 9px;
-        padding-top: 13px;
-      }
-
-      .budget-card .split {
-        font-size: 12px;
-        margin: 11px 0;
-      }
-
-      .budget-card .split.total {
-        border-top: 1px solid var(--line);
-        padding-top: 12px;
-        margin-top: 13px;
         font-weight: 800;
       }
 
-      .tip {
-        display: flex;
-        gap: 10px;
-        background: var(--blue);
-        border: 1px solid #d3e8fa;
-        border-radius: 15px;
-        padding: 13px;
-        margin-top: 14px;
-        font-size: 11px;
-        line-height: 1.65;
-        color: var(--blue-ink);
+      input:focus-visible,
+      button:focus-visible {
+        outline: 3px solid #6b91df55;
+        outline-offset: 2px;
       }
 
-      .tip-icon {
-        font-size: 17px;
-        flex: 0 0 auto;
+      .month-name {
+        font-weight: 750;
+        white-space: nowrap;
+      }
+
+      .month-status {
+        color: var(--muted);
+        font-size: 10px;
+        display: block;
+        margin-top: 3px;
+      }
+
+      .month-status.done {
+        color: var(--green);
+      }
+
+      .total-row td {
+        background: #f8faff;
+        font-weight: 800;
+      }
+
+      .friend-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 12px;
+      }
+
+      .friend-card:last-child {
+        border-bottom: 0;
+      }
+
+      .friend-card span {
+        color: var(--muted);
+      }
+
+      .friend-card strong {
+        font-size: 16px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .money-plan {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .money-box {
+        padding: 11px 8px;
+        border-radius: 13px;
+        text-align: center;
+      }
+
+      .money-box:nth-child(1) {
+        background: var(--blue-light);
+      }
+      .money-box:nth-child(2) {
+        background: var(--pink-light);
+      }
+      .money-box:nth-child(3) {
+        background: var(--green-light);
+      }
+
+      .money-box span {
+        display: block;
+        font-size: 10px;
+        color: var(--muted);
+      }
+
+      .money-box strong {
+        display: block;
+        font-size: 15px;
+        margin-top: 4px;
+      }
+
+      .tip {
+        background: var(--orange-light);
+        border-radius: 13px;
+        padding: 12px;
+        font-size: 11px;
+        line-height: 1.7;
+        color: #876b3c;
+        margin-top: 12px;
       }
 
       .actions {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 9px;
-        margin-top: 22px;
+        margin-top: 20px;
       }
 
       button {
-        min-height: 45px;
         border: 1px solid var(--line);
-        background: #fff;
-        border-radius: 13px;
-        padding: 10px 12px;
-        font-size: 11px;
-        font-weight: 750;
-        cursor: pointer;
+        border-radius: 12px;
+        background: white;
+        padding: 12px 8px;
         color: var(--ink);
-        transition:
-          background 0.15s,
-          border-color 0.15s;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
       }
 
       button:hover {
-        background: #f0f7ff;
-        border-color: #b9d9f5;
+        background: #f7f9ff;
       }
 
-      .danger {
-        color: var(--red);
+      button.danger {
+        color: #bd6262;
       }
 
       footer {
         text-align: center;
+        color: #9aa6ba;
         font-size: 10px;
-        color: #8ba5c0;
-        line-height: 1.6;
-        margin: 20px 8px 0;
+        line-height: 1.7;
+        margin-top: 20px;
       }
 
-      @media (max-width: 360px) {
+      @media (max-width: 370px) {
         .app {
-          padding-left: 12px;
-          padding-right: 12px;
+          padding-left: 10px;
+          padding-right: 10px;
         }
-
-        .hero {
-          padding: 19px 16px;
-        }
-        .stat {
-          padding: 12px;
-        }
-
-        .today {
-          font-size: 10px;
-          padding: 6px 8px;
-        }
-
-        .month {
+        .card {
           padding: 13px;
         }
-      }
-
-      @media (min-width: 560px) {
-        .app {
-          padding-top: 28px;
+        table {
+          font-size: 10px;
         }
-        .hero {
-          padding: 25px 24px;
+        td,
+        th {
+          padding-left: 3px;
+          padding-right: 3px;
         }
-
-        .month-list {
-          grid-template-columns: 1fr 1fr;
-        }
-
-        .month {
-          padding: 16px;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        * {
-          scroll-behavior: auto !important;
-          transition: none !important;
+        .money-box strong {
+          font-size: 13px;
         }
       }
     </style>
   </head>
+
   <body>
     <main class="app">
-      <header class="topbar">
-        <div class="brand">
-          <div class="logo">฿</div>
-          <div>
-            <h1>My Money Plan</h1>
-            <div class="sub">วางแผนเงิน · เช็กการจ่าย · ติดตามหนี้</div>
-          </div>
+      <header>
+        <div class="logo">♡</div>
+        <div>
+          <h1>My Money Plan</h1>
+          <div class="subtitle">จัดการเงินให้ง่าย คืนหนี้ทีละขั้น</div>
         </div>
-        <div class="today">MY PLAN</div>
       </header>
 
-      <section class="hero" aria-label="ยอดหนี้คงเหลือ">
-        <div class="hero-label">ยอดหนี้คงเหลือทั้งหมด</div>
-        <div class="hero-amount" id="remaining">฿11,000</div>
-        <div
-          class="progress"
-          role="progressbar"
-          aria-label="ความคืบหน้าการชำระหนี้"
-          aria-valuemin="0"
-          aria-valuemax="100"
-          aria-valuenow="0"
-        >
-          <div id="progressBar"></div>
+      <!-- ยอดหนี้ -->
+      <section class="card debt-card">
+        <div class="debt-label">หนี้ที่เหลือทั้งหมด</div>
+        <div class="debt-number" id="remaining">฿11,000</div>
+        <div class="progress">
+          <div class="progress-bar" id="progressBar"></div>
         </div>
-        <div class="progress-meta">
-          <span id="paidLabel">จ่ายแล้ว ฿0</span
-          ><strong id="percent">0%</strong>
-        </div>
-        <div class="hero-foot">
-          <span class="pulse"></span
-          ><span>ทุกครั้งที่จ่ายจริง อย่าลืมติ๊กบันทึกไว้</span>
+        <div class="debt-info">
+          <span id="paidText">จ่ายแล้ว ฿0</span>
+          <strong id="percent">0%</strong>
         </div>
       </section>
 
-      <section class="stats" aria-label="สรุปหนี้แต่ละก้อน">
-        <div class="stat">
-          <div class="stat-top">
-            <span class="stat-icon">📌</span><span>หนี้ก้อนที่ 1</span>
+      <!-- ภาพรวม -->
+      <section class="card">
+        <h2>💰 เงินที่ต้องจัดการใน 1 เดือน</h2>
+        <div class="summary-grid">
+          <div class="summary-item">
+            <span>รายรับประจำ</span>
+            <strong>฿6,000</strong>
           </div>
-          <strong id="debtOne">฿6,000</strong><small>ยอดเริ่มต้น ฿6,000</small>
-        </div>
-        <div class="stat">
-          <div class="stat-top">
-            <span class="stat-icon">📌</span><span>หนี้ก้อนที่ 2</span>
+          <div class="summary-item">
+            <span>ค่าห้อง</span>
+            <strong>฿2,000</strong>
           </div>
-          <strong id="debtTwo">฿5,000</strong><small>ยอดเริ่มต้น ฿5,000</small>
+          <div class="summary-item">
+            <span>คืนหนี้</span>
+            <strong>฿1,500</strong>
+          </div>
+          <div class="summary-item">
+            <span>เงินกินและใช้</span>
+            <strong>฿2,500</strong>
+          </div>
         </div>
       </section>
 
+      <!-- ตารางแบ่งเงิน -->
       <section class="section">
-        <div class="section-heading">
-          <h2 class="section-title">แผนปิดหนี้รายเดือน</h2>
-          <span class="section-kicker">5 เดือน</span>
+        <div class="section-title">
+          <h2>🗓️ ตารางรับเงินและแบ่งเงิน</h2>
+          <span class="tag">4 สัปดาห์</span>
         </div>
-        <p class="section-note">
-          ติ๊ก “จ่ายแล้ว” หลังจากจ่ายเงินจริง ระบบจะอัปเดตยอดหนี้ให้อัตโนมัติ
-          และบันทึกไว้ในเบราว์เซอร์เครื่องนี้
+        <p class="note">
+          ได้เงินวันพุธ 500 บาท และวันอาทิตย์ 1,000 บาท
+          เมื่อแบ่งเงินตามตารางแล้วให้ติ๊กช่องเช็ก
         </p>
-        <section id="months" class="month-list"></section>
+
+        <section class="card">
+          <table>
+            <thead>
+              <tr>
+                <th>วันที่รับเงิน</th>
+                <th class="money">รับ</th>
+                <th class="money">ค่าห้อง</th>
+                <th class="money">หนี้</th>
+                <th class="money">ใช้</th>
+                <th class="check">✓</th>
+              </tr>
+            </thead>
+            <tbody id="weeklyRows"></tbody>
+            <tfoot>
+              <tr class="total-row">
+                <td>รวม</td>
+                <td class="money">6,000</td>
+                <td class="money">2,000</td>
+                <td class="money">1,500</td>
+                <td class="money">2,500</td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </section>
       </section>
 
+      <!-- เงินพิเศษ -->
       <section class="section">
-        <div class="section-heading">
-          <h2 class="section-title">แบ่งเงินรายสัปดาห์</h2>
-          <span class="section-kicker">4 สัปดาห์</span>
+        <div class="section-title">
+          <h2>💼 เงินพิเศษเดือนแรก</h2>
+          <span class="tag">3,200 บาท</span>
         </div>
-        <p class="section-note">วันพุธได้รับ ฿500 · วันอาทิตย์ได้รับ ฿1,000</p>
-        <section class="panel" id="weeks"></section>
-      </section>
-
-      <section class="section">
-        <div class="section-heading">
-          <h2 class="section-title">เงินพาร์ทไทม์</h2>
-          <span class="section-kicker">รวม ฿3,600</span>
-        </div>
-        <p class="section-note">
-          บันทึกเมื่อแบ่งเงินจากรายได้พาร์ทไทม์เรียบร้อยแล้ว
+        <p class="note">
+          เงินพาร์ทไทม์ใช้ช่วยปิดหนี้บางส่วน
+          แต่ยังแบ่งเงินกินและเงินสำรองไว้ด้วย
         </p>
-        <section class="panel" id="parttime">
-          <div class="parttime-list">
-            <div class="parttime">
-              <span class="parttime-label"
-                ><span class="mini-icon">💳</span>จ่ายหนี้เพิ่ม</span
-              ><strong>฿1,500</strong>
-            </div>
-            <div class="parttime">
-              <span class="parttime-label"
-                ><span class="mini-icon">🛟</span>เก็บเงินสำรอง</span
-              ><strong>฿1,000</strong>
-            </div>
-            <div class="parttime">
-              <span class="parttime-label"
-                ><span class="mini-icon">🍚</span>เงินกิน / ใช้เพิ่มเติม</span
-              ><strong>฿1,100</strong>
-            </div>
+
+        <section class="card">
+          <table>
+            <tbody>
+              <tr>
+                <td>💌 เพิ่มเงินคืนหนี้</td>
+                <td class="money">฿1,000</td>
+              </tr>
+              <tr>
+                <td>🍚 เพิ่มเงินกินและใช้</td>
+                <td class="money">฿1,200</td>
+              </tr>
+              <tr>
+                <td>🛟 เก็บเป็นเงินสำรอง</td>
+                <td class="money">฿1,000</td>
+              </tr>
+              <tr class="total-row">
+                <td>รวมเงินพาร์ทไทม์</td>
+                <td class="money">฿3,200</td>
+              </tr>
+            </tbody>
+          </table>
+          <label
+            style="
+              display: flex;
+              align-items: center;
+              gap: 9px;
+              margin-top: 13px;
+              font-size: 11px;
+              font-weight: 700;
+            "
+          >
+            <input type="checkbox" id="parttimeCheck" />
+            ได้รับเงินและแบ่งเงินเรียบร้อยแล้ว
+          </label>
+        </section>
+
+        <div class="tip">
+          ถ้าได้ทำงานวันจันทร์เพิ่มอีก 400 บาท ค่อยแบ่งคืนหนี้ 300 บาท
+          และเก็บสำรอง 100 บาท ไม่ต้องนำมาคิดเป็นรายรับประจำ
+        </div>
+      </section>
+
+      <!-- ตารางคืนหนี้ -->
+      <section class="section">
+        <div class="section-title">
+          <h2>💌 ตารางเช็กการคืนหนี้</h2>
+          <span class="tag">เป้าหมาย 7 เดือน</span>
+        </div>
+        <p class="note">
+          ติ๊กเมื่อโอนเงินให้เพื่อนครบตามยอดของเดือนนั้นแล้วเท่านั้น
+          ระบบจะคำนวณยอดหนี้คงเหลือให้อัตโนมัติ
+        </p>
+
+        <section class="card">
+          <div class="friend-card">
+            <span>หนี้เพื่อนคนที่ 1</span>
+            <strong id="friendOne">฿6,000</strong>
           </div>
-          <div class="parttime-check">
-            <label class="check-label"
-              ><input type="checkbox" id="parttimeCheck" />
-              แบ่งเงินเรียบร้อยแล้ว</label
-            >
+          <div class="friend-card">
+            <span>หนี้เพื่อนคนที่ 2</span>
+            <strong id="friendTwo">฿5,000</strong>
+          </div>
+
+          <div style="overflow-x: auto; margin-top: 12px">
+            <table>
+              <thead>
+                <tr>
+                  <th>เดือน</th>
+                  <th class="money">เพื่อน 1</th>
+                  <th class="money">เพื่อน 2</th>
+                  <th class="money">รวม</th>
+                  <th class="check">✓</th>
+                </tr>
+              </thead>
+              <tbody id="debtRows"></tbody>
+            </table>
           </div>
         </section>
       </section>
 
+      <!-- สรุปแผน -->
       <section class="section">
-        <div class="section-heading">
-          <h2 class="section-title">สรุปงบประมาณต่อเดือน</h2>
-          <span class="section-kicker">ภาพรวม</span>
+        <div class="section-title">
+          <h2>🌷 จำแค่นี้ก็พอ</h2>
         </div>
-        <section class="panel budget-card">
-          <div class="split">
-            <span>รายรับประจำ (฿1,500 × 4 สัปดาห์)</span><b>฿6,000</b>
+        <section class="card">
+          <div class="money-plan">
+            <div class="money-box">
+              <span>ค่าห้อง</span>
+              <strong>2,000</strong>
+            </div>
+            <div class="money-box">
+              <span>คืนหนี้</span>
+              <strong>1,500</strong>
+            </div>
+            <div class="money-box">
+              <span>เงินใช้</span>
+              <strong>2,500</strong>
+            </div>
           </div>
-          <div class="split"><span>รายได้พาร์ทไทม์</span><b>฿3,600</b></div>
-          <div class="split"><span>ค่าห้อง</span><b>฿3,000</b></div>
-          <div class="split"><span>จ่ายหนี้รวม</span><b>฿2,500</b></div>
-          <div class="split"><span>เงินเก็บสำรอง</span><b>฿1,000</b></div>
-          <div class="split"><span>เงินกิน / ใช้</span><b>฿3,100</b></div>
           <div class="tip">
-            <span class="tip-icon">💡</span
-            ><span
-              >เงินกินและใช้รวมประมาณ ฿3,100 ต่อเดือน หรือเฉลี่ยประมาณ ฿103
-              ต่อวัน สำหรับอาหาร 2 มื้อและค่าใช้จ่ายส่วนตัว ควรเผื่อค่าน้ำ ค่าไฟ
-              และค่าเดินทางถ้ามี</span
-            >
+            <strong>กติกาของเรา ♡</strong><br />
+            1. กันค่าห้องไว้ก่อนเสมอ<br />
+            2. แบ่งเงินกินและใช้ให้พอทั้งเดือน<br />
+            3. คืนหนี้ตามตาราง ไม่ต้องฝืนจ่ายเกินกำลัง<br />
+            4. ถ้ามีเงินพิเศษ ค่อยนำไปโปะหนี้เพิ่ม
           </div>
         </section>
       </section>
 
       <div class="actions">
-        <button id="exportBtn">⬇ ดาวน์โหลดข้อมูลสำรอง</button>
-        <button id="resetBtn" class="danger">↺ รีเซ็ตเครื่องหมาย</button>
+        <button id="exportBtn">⬇ สำรองข้อมูล</button>
+        <button class="danger" id="resetBtn">↺ รีเซ็ตเครื่องหมาย</button>
       </div>
+
       <footer>
-        ข้อมูลบันทึกในเบราว์เซอร์ของอุปกรณ์นี้ (Local Storage)<br />หากเปลี่ยนเครื่องหรือเบราว์เซอร์
-        ให้ดาวน์โหลดข้อมูลสำรองเก็บไว้
+        My Money Plan ♡<br />
+        ข้อมูลจะถูกบันทึกไว้ในเบราว์เซอร์นี้โดยอัตโนมัติ
       </footer>
     </main>
 
     <script>
-      const plans = [
-        { month: "ธันวาคม 2569", one: 2500, two: 0 },
-        { month: "มกราคม 2570", one: 2500, two: 0 },
-        { month: "กุมภาพันธ์ 2570", one: 1000, two: 1500 },
-        { month: "มีนาคม 2570", one: 0, two: 2500 },
-        { month: "เมษายน 2570", one: 0, two: 1000 },
+      const STORAGE_KEY = "simple-money-plan-v1";
+
+      const debtPlans = [
+        { month: "ธ.ค. 2569", one: 1500, two: 1000 },
+        { month: "ม.ค. 2570", one: 900, two: 600 },
+        { month: "ก.พ. 2570", one: 900, two: 600 },
+        { month: "มี.ค. 2570", one: 900, two: 600 },
+        { month: "เม.ย. 2570", one: 900, two: 600 },
+        { month: "พ.ค. 2570", one: 900, two: 600 },
+        { month: "มิ.ย. 2570", one: 0, two: 1000 },
       ];
-      const weeks = [];
-      for (let w = 1; w <= 4; w++) {
-        weeks.push({
-          id: `wed-${w}`,
-          day: "วันพุธ",
-          week: w,
+
+      const weeklyPlans = [];
+
+      for (let week = 1; week <= 4; week++) {
+        weeklyPlans.push({
+          id: "wed-" + week,
+          label: "พุธ " + week,
           income: 500,
-          rent: 250,
-          debt: 100,
-          spend: 150,
+          rent: 125,
+          debt: 200,
+          spend: 175,
         });
-        weeks.push({
-          id: `sun-${w}`,
-          day: "วันอาทิตย์",
-          week: w,
+
+        weeklyPlans.push({
+          id: "sun-" + week,
+          label: "อาทิตย์ " + week,
           income: 1000,
-          rent: 500,
-          debt: 150,
-          spend: 350,
+          rent: 375,
+          debt: 175,
+          spend: 450,
         });
       }
-      const KEY = "my-money-plan-v1";
-      let state = loadState();
+
+      function emptyState() {
+        return {
+          weeks: [],
+          months: [],
+          parttime: false,
+        };
+      }
 
       function loadState() {
         try {
-          return (
-            JSON.parse(localStorage.getItem(KEY)) || {
-              months: [],
-              weeks: [],
-              parttime: false,
-            }
-          );
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+          return saved ? { ...emptyState(), ...saved } : emptyState();
         } catch {
-          return { months: [], weeks: [], parttime: false };
+          return emptyState();
         }
-      }
-      function save() {
-        localStorage.setItem(KEY, JSON.stringify(state));
-      }
-      function baht(n) {
-        return "฿" + Number(n).toLocaleString("th-TH");
       }
 
-      function renderMonths() {
-        const root = document.getElementById("months");
-        root.innerHTML = plans
-          .map((p, i) => {
-            const checked = state.months.includes(i);
-            return `<article class="month">
-        <div class="month-head"><div class="month-name">${p.month}</div><span class="pill ${checked ? "done" : ""}">${checked ? "✓ จ่ายแล้ว" : "รอจ่าย"}</span></div>
-        <div class="split"><span>หนี้ก้อนที่ 1</span><b>${baht(p.one)}</b></div>
-        <div class="split"><span>หนี้ก้อนที่ 2</span><b>${baht(p.two)}</b></div>
-        <div class="month-total"><span>ยอดจ่ายเดือนนี้</span><strong>${baht(p.one + p.two)}</strong></div>
-        <div style="display:flex;justify-content:flex-end;margin-top:11px"><label class="check-label"><input type="checkbox" data-month="${i}" ${checked ? "checked" : ""}> จ่ายแล้ว</label></div>
-      </article>`;
-          })
-          .join("");
-        root.querySelectorAll("[data-month]").forEach((el) =>
-          el.addEventListener("change", (e) => {
-            const i = Number(e.target.dataset.month);
-            state.months = e.target.checked
-              ? [...new Set([...state.months, i])]
-              : state.months.filter((x) => x !== i);
-            save();
-            render();
-          }),
-        );
+      let state = loadState();
+
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       }
+
+      function money(value) {
+        return "฿" + value.toLocaleString("th-TH");
+      }
+
+      /* ตารางรับเงินรายสัปดาห์ */
       function renderWeeks() {
-        const root = document.getElementById("weeks");
-        root.innerHTML = weeks
-          .map((w) => {
-            const checked = state.weeks.includes(w.id);
-            return `<div class="weekly-row">
-        <div><div class="weekly-title">${w.day} สัปดาห์ ${w.week} · รับ ${baht(w.income)}</div>
-        <div class="weekly-detail">ค่าห้อง ${baht(w.rent)} · หนี้ ${baht(w.debt)} · เงินใช้ ${baht(w.spend)}</div></div>
-        <label class="weekly-check"><input type="checkbox" data-week="${w.id}" ${checked ? "checked" : ""}> ${checked ? "เสร็จแล้ว" : "เช็ก"}</label>
-      </div>`;
+        const root = document.getElementById("weeklyRows");
+
+        root.innerHTML = weeklyPlans
+          .map((item) => {
+            const checked = state.weeks.includes(item.id);
+
+            return `
+      <tr>
+        <td>${item.label}</td>
+        <td class="money">${item.income.toLocaleString("th-TH")}</td>
+        <td class="money">${item.rent}</td>
+        <td class="money">${item.debt}</td>
+        <td class="money">${item.spend}</td>
+        <td class="check">
+          <input type="checkbox"
+            data-week="${item.id}"
+            aria-label="เช็ก ${item.label}"
+            ${checked ? "checked" : ""}>
+        </td>
+      </tr>
+    `;
           })
           .join("");
-        root.querySelectorAll("[data-week]").forEach((el) =>
-          el.addEventListener("change", (e) => {
-            const id = e.target.dataset.week;
-            state.weeks = e.target.checked
-              ? [...new Set([...state.weeks, id])]
-              : state.weeks.filter((x) => x !== id);
-            save();
-            renderWeeks();
-          }),
-        );
+
+        root.querySelectorAll("[data-week]").forEach((input) => {
+          input.addEventListener("change", (event) => {
+            const id = event.target.dataset.week;
+
+            if (event.target.checked) {
+              if (!state.weeks.includes(id)) state.weeks.push(id);
+            } else {
+              state.weeks = state.weeks.filter((item) => item !== id);
+            }
+
+            saveState();
+          });
+        });
       }
-      function render() {
-        const paidOne = plans.reduce(
-          (s, p, i) => s + (state.months.includes(i) ? p.one : 0),
-          0,
-        );
-        const paidTwo = plans.reduce(
-          (s, p, i) => s + (state.months.includes(i) ? p.two : 0),
-          0,
-        );
-        const paid = paidOne + paidTwo,
-          remaining = Math.max(0, 11000 - paid);
-        document.getElementById("remaining").textContent = baht(remaining);
-        document.getElementById("debtOne").textContent = baht(
+
+      /* ตารางคืนหนี้ */
+      function renderDebtTable() {
+        const root = document.getElementById("debtRows");
+
+        root.innerHTML = debtPlans
+          .map((item, index) => {
+            const checked = state.months.includes(index);
+            const total = item.one + item.two;
+
+            return `
+      <tr>
+        <td>
+          <span class="month-name">${item.month}</span>
+          <span class="month-status ${checked ? "done" : ""}">
+            ${checked ? "จ่ายแล้ว" : "รอจ่าย"}
+          </span>
+        </td>
+        <td class="money">${item.one.toLocaleString("th-TH")}</td>
+        <td class="money">${item.two.toLocaleString("th-TH")}</td>
+        <td class="money">${total.toLocaleString("th-TH")}</td>
+        <td class="check">
+          <input type="checkbox"
+            data-month="${index}"
+            aria-label="จ่ายหนี้เดือน ${item.month} แล้ว"
+            ${checked ? "checked" : ""}>
+        </td>
+      </tr>
+    `;
+          })
+          .join("");
+
+        root.querySelectorAll("[data-month]").forEach((input) => {
+          input.addEventListener("change", (event) => {
+            const index = Number(event.target.dataset.month);
+
+            if (event.target.checked) {
+              if (!state.months.includes(index)) state.months.push(index);
+            } else {
+              state.months = state.months.filter((item) => item !== index);
+            }
+
+            saveState();
+            renderDebtSummary();
+            renderDebtTable();
+          });
+        });
+      }
+
+      /* คำนวณหนี้คงเหลือ */
+      function renderDebtSummary() {
+        const paidOne = debtPlans.reduce((sum, item, index) => {
+          return sum + (state.months.includes(index) ? item.one : 0);
+        }, 0);
+
+        const paidTwo = debtPlans.reduce((sum, item, index) => {
+          return sum + (state.months.includes(index) ? item.two : 0);
+        }, 0);
+
+        const totalPaid = paidOne + paidTwo;
+        const totalDebt = 11000;
+        const remaining = Math.max(0, totalDebt - totalPaid);
+        const percent = Math.round((totalPaid / totalDebt) * 100);
+
+        document.getElementById("remaining").textContent = money(remaining);
+        document.getElementById("paidText").textContent =
+          "จ่ายแล้ว " + money(totalPaid);
+        document.getElementById("percent").textContent = percent + "%";
+        document.getElementById("progressBar").style.width = percent + "%";
+
+        document.getElementById("friendOne").textContent = money(
           Math.max(0, 6000 - paidOne),
         );
-        document.getElementById("debtTwo").textContent = baht(
+
+        document.getElementById("friendTwo").textContent = money(
           Math.max(0, 5000 - paidTwo),
         );
-        document.getElementById("paidLabel").textContent =
-          "จ่ายแล้ว " + baht(paid);
-        const pct = Math.round((paid / 11000) * 100);
-        document.getElementById("percent").textContent = pct + "%";
-        document.getElementById("progressBar").style.width = pct + "%";
-        document.querySelector(".progress").setAttribute("aria-valuenow", pct);
-        renderMonths();
-        renderWeeks();
-        document.getElementById("parttimeCheck").checked = state.parttime;
       }
-      document
-        .getElementById("parttimeCheck")
-        .addEventListener("change", (e) => {
-          state.parttime = e.target.checked;
-          save();
-        });
-      document.getElementById("resetBtn").addEventListener("click", () => {
-        if (
-          confirm(
-            "ต้องการล้างเครื่องหมายทั้งหมดใช่ไหม? ยอดหนี้เริ่มต้นจะกลับมาเหมือนเดิม",
-          )
-        ) {
-          state = { months: [], weeks: [], parttime: false };
-          save();
-          render();
-        }
+
+      /* พาร์ทไทม์ */
+      const parttimeCheck = document.getElementById("parttimeCheck");
+
+      parttimeCheck.addEventListener("change", (event) => {
+        state.parttime = event.target.checked;
+        saveState();
       });
+
+      /* รีเซ็ตเครื่องหมายทั้งหมด */
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        const confirmed = confirm(
+          "ต้องการรีเซ็ตเครื่องหมายทั้งหมดใช่ไหม? ยอดหนี้จะกลับไปเริ่มต้น 11,000 บาท",
+        );
+
+        if (!confirmed) return;
+
+        state = emptyState();
+        saveState();
+        renderAll();
+      });
+
+      /* ดาวน์โหลดข้อมูลสำรอง */
       document.getElementById("exportBtn").addEventListener("click", () => {
-        const blob = new Blob([JSON.stringify(state, null, 2)], {
+        const backup = {
+          ...state,
+          exportedAt: new Date().toISOString(),
+          debtPlan: debtPlans,
+          startingDebt: {
+            friend1: 6000,
+            friend2: 5000,
+          },
+        };
+
+        const blob = new Blob([JSON.stringify(backup, null, 2)], {
           type: "application/json",
         });
-        const url = URL.createObjectURL(blob),
-          a = document.createElement("a");
-        a.href = url;
-        a.download = "my-money-plan-backup.json";
-        a.click();
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "my-money-plan-backup.json";
+        link.click();
+
         URL.revokeObjectURL(url);
       });
-      render();
+
+      /* แสดงผลทั้งหมด */
+      function renderAll() {
+        renderWeeks();
+        renderDebtTable();
+        renderDebtSummary();
+        parttimeCheck.checked = state.parttime;
+      }
+
+      renderAll();
     </script>
   </body>
 </html>
