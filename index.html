@@ -8,11 +8,10 @@
     />
     <meta name="theme-color" content="#f4f7ff" />
     <title>My Money Plan</title>
-
     <style>
       :root {
         --bg: #f4f7ff;
-        --card: #ffffff;
+        --card: #fff;
         --ink: #263653;
         --muted: #8290a8;
         --line: #e7ecf5;
@@ -25,11 +24,9 @@
         --shadow: 0 5px 20px rgba(55, 79, 130, 0.06);
         --radius: 18px;
       }
-
       * {
         box-sizing: border-box;
       }
-
       body {
         margin: 0;
         background: var(--bg);
@@ -40,25 +37,21 @@
           "Segoe UI",
           sans-serif;
       }
-
       button,
       input {
         font: inherit;
       }
-
       .app {
         width: min(100%, 620px);
         margin: auto;
         padding: 22px 15px 35px;
       }
-
       header {
         display: flex;
         align-items: center;
         gap: 12px;
         margin: 5px 2px 20px;
       }
-
       .logo {
         width: 45px;
         height: 45px;
@@ -69,18 +62,15 @@
         color: #5278c8;
         font-size: 23px;
       }
-
       h1 {
         font-size: 20px;
         margin: 0;
       }
-
       .subtitle {
         color: var(--muted);
         font-size: 11px;
         margin-top: 3px;
       }
-
       .card {
         background: var(--card);
         border: 1px solid var(--line);
@@ -89,33 +79,28 @@
         box-shadow: var(--shadow);
         margin-bottom: 13px;
       }
-
       .debt-card {
         background: linear-gradient(135deg, #5279c6, #83a4e9);
-        color: white;
+        color: #fff;
         border: 0;
         padding: 20px;
       }
-
       .debt-label {
         font-size: 12px;
         opacity: 0.9;
       }
-
       .debt-number {
         font-size: 36px;
         font-weight: 850;
         margin: 5px 0 13px;
         font-variant-numeric: tabular-nums;
       }
-
       .progress {
         height: 9px;
         background: #ffffff45;
         border-radius: 20px;
         overflow: hidden;
       }
-
       .progress-bar {
         height: 100%;
         width: 0;
@@ -123,7 +108,6 @@
         border-radius: 20px;
         transition: width 0.2s;
       }
-
       .debt-info {
         display: flex;
         justify-content: space-between;
@@ -132,23 +116,19 @@
         margin-top: 8px;
         opacity: 0.95;
       }
-
       h2 {
         font-size: 15px;
         margin: 0 0 5px;
       }
-
       .note {
         color: var(--muted);
         font-size: 11px;
         line-height: 1.65;
         margin: 5px 0 13px;
       }
-
       .section {
         margin-top: 23px;
       }
-
       .section-title {
         display: flex;
         justify-content: space-between;
@@ -156,7 +136,6 @@
         gap: 8px;
         margin: 0 2px 5px;
       }
-
       .tag {
         background: var(--blue-light);
         color: #5577bd;
@@ -166,38 +145,76 @@
         font-weight: 700;
         white-space: nowrap;
       }
-
       .summary-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 10px;
         margin-top: 12px;
       }
-
       .summary-item {
         background: #f8faff;
         border-radius: 13px;
         padding: 12px;
       }
-
       .summary-item span {
         display: block;
         color: var(--muted);
         font-size: 10px;
       }
-
       .summary-item strong {
         display: block;
         font-size: 19px;
         margin-top: 4px;
+        overflow-wrap: anywhere;
       }
-
+      .field-label {
+        display: block;
+        color: var(--muted);
+        font-size: 11px;
+        margin: 12px 0 5px;
+      }
+      .money-input {
+        width: 100%;
+        padding: 11px 12px;
+        border: 1px solid #dce4f1;
+        border-radius: 11px;
+        background: #fff;
+        color: var(--ink);
+        font-size: 16px;
+        font-weight: 700;
+        outline: none;
+      }
+      .money-input:focus {
+        border-color: var(--blue);
+        box-shadow: 0 0 0 3px #6b91df22;
+      }
+      .input-wrap {
+        position: relative;
+      }
+      .input-wrap:after {
+        content: "บาท";
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 11px;
+        color: var(--muted);
+        pointer-events: none;
+      }
+      .input-wrap input {
+        padding-right: 48px;
+      }
+      .small-help {
+        font-size: 10px;
+        color: var(--muted);
+        line-height: 1.6;
+        margin-top: 6px;
+      }
       table {
         width: 100%;
         border-collapse: collapse;
         font-size: 11px;
       }
-
       th {
         color: var(--muted);
         font-size: 10px;
@@ -206,118 +223,69 @@
         padding: 9px 5px;
         background: #f8faff;
       }
-
       td {
         padding: 12px 5px;
         border-bottom: 1px solid var(--line);
         vertical-align: middle;
       }
-
       tr:last-child td {
         border-bottom: 0;
       }
-
       td.money,
       th.money {
         text-align: right;
         white-space: nowrap;
         font-variant-numeric: tabular-nums;
       }
-
-      td.check {
-        text-align: center;
-        width: 42px;
-      }
-
-      input[type="checkbox"] {
-        appearance: none;
-        -webkit-appearance: none;
-        width: 21px;
-        height: 21px;
-        border: 1.5px solid #c7d2e5;
-        border-radius: 7px;
-        background: white;
-        display: inline-grid;
-        place-items: center;
-        cursor: pointer;
-        vertical-align: middle;
-        margin: 0;
-      }
-
-      input[type="checkbox"]:checked {
-        background: var(--green);
-        border-color: var(--green);
-      }
-
-      input[type="checkbox"]:checked::after {
-        content: "✓";
-        color: white;
-        font-size: 14px;
+      .total-row td {
+        background: #f8faff;
         font-weight: 800;
       }
-
-      input:focus-visible,
-      button:focus-visible {
-        outline: 3px solid #6b91df55;
-        outline-offset: 2px;
-      }
-
       .month-name {
         font-weight: 750;
         white-space: nowrap;
       }
-
       .month-status {
         color: var(--muted);
         font-size: 10px;
         display: block;
         margin-top: 3px;
       }
-
-      .month-status.done {
-        color: var(--green);
-      }
-
-      .total-row td {
-        background: #f8faff;
-        font-weight: 800;
-      }
-
       .friend-card {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 10px 0;
+        padding: 12px 0;
         border-bottom: 1px solid var(--line);
         font-size: 12px;
       }
-
       .friend-card:last-child {
         border-bottom: 0;
       }
-
-      .friend-card span {
+      .friend-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+      .friend-top span {
         color: var(--muted);
       }
-
-      .friend-card strong {
+      .friend-top strong {
         font-size: 16px;
         font-variant-numeric: tabular-nums;
       }
-
+      .friend-input {
+        margin-top: 9px;
+      }
       .money-plan {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 8px;
         margin-top: 12px;
       }
-
       .money-box {
         padding: 11px 8px;
         border-radius: 13px;
         text-align: center;
       }
-
       .money-box:nth-child(1) {
         background: var(--blue-light);
       }
@@ -327,19 +295,17 @@
       .money-box:nth-child(3) {
         background: var(--green-light);
       }
-
       .money-box span {
         display: block;
         font-size: 10px;
         color: var(--muted);
       }
-
       .money-box strong {
         display: block;
         font-size: 15px;
         margin-top: 4px;
+        overflow-wrap: anywhere;
       }
-
       .tip {
         background: var(--orange-light);
         border-radius: 13px;
@@ -349,33 +315,42 @@
         color: #876b3c;
         margin-top: 12px;
       }
-
       .actions {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 9px;
         margin-top: 20px;
       }
-
       button {
         border: 1px solid var(--line);
         border-radius: 12px;
-        background: white;
+        background: #fff;
         padding: 12px 8px;
         color: var(--ink);
         font-size: 11px;
         font-weight: 700;
         cursor: pointer;
       }
-
       button:hover {
         background: #f7f9ff;
       }
-
       button.danger {
         color: #bd6262;
       }
-
+      .primary {
+        background: #5279c6;
+        color: #fff;
+        border: 0;
+      }
+      .primary:hover {
+        background: #456bb8;
+      }
+      .status {
+        font-size: 11px;
+        color: var(--green);
+        margin-top: 8px;
+        min-height: 16px;
+      }
       footer {
         text-align: center;
         color: #9aa6ba;
@@ -383,7 +358,6 @@
         line-height: 1.7;
         margin-top: 20px;
       }
-
       @media (max-width: 370px) {
         .app {
           padding-left: 10px;
@@ -417,7 +391,7 @@
         </div>
       </header>
 
-      <!-- ยอดหนี้ -->
+      <!-- สรุปหนี้ทั้งหมด -->
       <section class="card debt-card">
         <div class="debt-label">หนี้ที่เหลือทั้งหมด</div>
         <div class="debt-number" id="remaining">฿11,000</div>
@@ -425,81 +399,141 @@
           <div class="progress-bar" id="progressBar"></div>
         </div>
         <div class="debt-info">
-          <span id="paidText">จ่ายแล้ว ฿0</span>
+          <span id="paidText">คืนไปแล้ว ฿0</span>
           <strong id="percent">0%</strong>
         </div>
       </section>
 
-      <!-- ภาพรวม -->
-      <section class="card">
-        <h2>💰 เงินที่ต้องจัดการใน 1 เดือน</h2>
-        <div class="summary-grid">
-          <div class="summary-item">
-            <span>รายรับประจำ</span>
-            <strong>฿6,000</strong>
-          </div>
-          <div class="summary-item">
-            <span>ค่าห้อง</span>
-            <strong>฿2,000</strong>
-          </div>
-          <div class="summary-item">
-            <span>คืนหนี้</span>
-            <strong>฿1,500</strong>
-          </div>
-          <div class="summary-item">
-            <span>เงินกินและใช้</span>
-            <strong>฿2,500</strong>
-          </div>
-        </div>
-      </section>
-
-      <!-- ตารางแบ่งเงิน -->
+      <!-- ตารางรับเงินและแบ่งเงิน -->
       <section class="section">
         <div class="section-title">
           <h2>🗓️ ตารางรับเงินและแบ่งเงิน</h2>
-          <span class="tag">4 สัปดาห์</span>
+          <span class="tag">ตารางอ้างอิง</span>
         </div>
+
         <p class="note">
-          ได้เงินวันพุธ 500 บาท และวันอาทิตย์ 1,000 บาท
-          เมื่อแบ่งเงินตามตารางแล้วให้ติ๊กช่องเช็ก
+          ตารางนี้เป็นแนวทางแบ่งรายรับประจำจากพ่อแม่ 6,000 บาทต่อเดือน
+          ไม่มีช่องติ๊ก และไม่ใช่รายการบันทึกรับหรือจ่ายเงินจริง
         </p>
 
         <section class="card">
-          <table>
-            <thead>
-              <tr>
-                <th>วันที่รับเงิน</th>
-                <th class="money">รับ</th>
-                <th class="money">ค่าห้อง</th>
-                <th class="money">หนี้</th>
-                <th class="money">ใช้</th>
-                <th class="check">✓</th>
-              </tr>
-            </thead>
-            <tbody id="weeklyRows"></tbody>
-            <tfoot>
-              <tr class="total-row">
-                <td>รวม</td>
-                <td class="money">6,000</td>
-                <td class="money">2,000</td>
-                <td class="money">1,500</td>
-                <td class="money">2,500</td>
-                <td></td>
-              </tr>
-            </tfoot>
-          </table>
+          <div style="overflow-x: auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>วันที่รับเงิน</th>
+                  <th class="money">รับ</th>
+                  <th class="money">ค่าห้อง</th>
+                  <th class="money">หนี้</th>
+                  <th class="money">ใช้</th>
+                </tr>
+              </thead>
+
+              <tbody id="weeklyRows"></tbody>
+
+              <tfoot>
+                <tr class="total-row">
+                  <td>รวม</td>
+                  <td class="money">6,000</td>
+                  <td class="money">2,000</td>
+                  <td class="money">1,500</td>
+                  <td class="money">2,500</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
         </section>
       </section>
 
-      <!-- เงินพิเศษ -->
+      <!-- บันทึกยอดคืนเพื่อน -->
       <section class="section">
         <div class="section-title">
-          <h2>💼 เงินพิเศษเดือนแรก</h2>
+          <h2>💌 บันทึกยอดที่คืนเพื่อนไปแล้ว</h2>
+          <span class="tag">กรอกยอดสะสม</span>
+        </div>
+
+        <p class="note">
+          กรอกยอดรวมที่เคยคืนให้แต่ละคนไปแล้ว
+          ระบบจะนำไปหักจากยอดหนี้ตั้งต้นทันที สามารถแก้ตัวเลขได้หากกรอกผิด
+        </p>
+
+        <section class="card">
+          <div class="friend-card">
+            <div class="friend-top">
+              <span>หนี้เพื่อนคนที่ 1 · ยอดตั้งต้น ฿6,000</span>
+              <strong id="friendOne">฿6,000</strong>
+            </div>
+
+            <label class="field-label" for="paidOne">
+              ยอดที่คืนเพื่อนคนที่ 1 ไปแล้ว
+            </label>
+
+            <div class="input-wrap friend-input">
+              <input
+                class="money-input paid-input"
+                id="paidOne"
+                type="number"
+                min="0"
+                max="6000"
+                step="1"
+                inputmode="numeric"
+                placeholder="0"
+              />
+            </div>
+
+            <div class="small-help" id="oneHelp">
+              เหลือหนี้เพื่อนคนที่ 1 ฿6,000
+            </div>
+          </div>
+
+          <div class="friend-card">
+            <div class="friend-top">
+              <span>หนี้เพื่อนคนที่ 2 · ยอดตั้งต้น ฿5,000</span>
+              <strong id="friendTwo">฿5,000</strong>
+            </div>
+
+            <label class="field-label" for="paidTwo">
+              ยอดที่คืนเพื่อนคนที่ 2 ไปแล้ว
+            </label>
+
+            <div class="input-wrap friend-input">
+              <input
+                class="money-input paid-input"
+                id="paidTwo"
+                type="number"
+                min="0"
+                max="5000"
+                step="1"
+                inputmode="numeric"
+                placeholder="0"
+              />
+            </div>
+
+            <div class="small-help" id="twoHelp">
+              เหลือหนี้เพื่อนคนที่ 2 ฿5,000
+            </div>
+          </div>
+
+          <div class="tip">
+            ตัวเลขสองช่องนี้คือยอดคืนสะสมทั้งหมด
+            ไม่ใช่ยอดที่จะจ่ายเพิ่มในเดือนนี้ เมื่อแก้ไขตัวเลข
+            ระบบจะคำนวณหนี้คงเหลือใหม่ทันที
+          </div>
+
+          <div class="status" id="saveStatus" aria-live="polite"></div>
+        </section>
+      </section>
+
+      <!-- เงินพาร์ทไทม์ -->
+      <section class="section">
+        <div class="section-title">
+          <h2>💼 เงินพิเศษจากพาร์ทไทม์</h2>
           <span class="tag">3,200 บาท</span>
         </div>
+
         <p class="note">
-          เงินพาร์ทไทม์ใช้ช่วยปิดหนี้บางส่วน
-          แต่ยังแบ่งเงินกินและเงินสำรองไว้ด้วย
+          เงินพาร์ทไทม์ได้รับวันที่ 10 แยกจากรายรับประจำ 6,000 บาท
+          แบ่งเงินตามแผนดังนี้
         </p>
 
         <section class="card">
@@ -523,318 +557,452 @@
               </tr>
             </tbody>
           </table>
-          <label
-            style="
-              display: flex;
-              align-items: center;
-              gap: 9px;
-              margin-top: 13px;
-              font-size: 11px;
-              font-weight: 700;
-            "
-          >
-            <input type="checkbox" id="parttimeCheck" />
-            ได้รับเงินและแบ่งเงินเรียบร้อยแล้ว
-          </label>
-        </section>
 
-        <div class="tip">
-          ถ้าได้ทำงานวันจันทร์เพิ่มอีก 400 บาท ค่อยแบ่งคืนหนี้ 300 บาท
-          และเก็บสำรอง 100 บาท ไม่ต้องนำมาคิดเป็นรายรับประจำ
-        </div>
+          <div class="tip">
+            เงินพาร์ทไทม์ 1,000 บาทที่นำไปคืนหนี้
+            ให้นำไปบวกกับเงินคืนหนี้จากรายรับประจำ 1,500 บาท
+            รวมเป็นคืนเพื่อนเดือนละ 2,500 บาท
+          </div>
+        </section>
       </section>
 
-      <!-- ตารางคืนหนี้ -->
+      <!-- แผนคืนหนี้รายเดือน -->
       <section class="section">
         <div class="section-title">
-          <h2>💌 ตารางเช็กการคืนหนี้</h2>
-          <span class="tag">เป้าหมาย 7 เดือน</span>
+          <h2>📅 แผนคืนหนี้รายเดือน</h2>
+          <span class="tag" id="monthlyPlanTag">5 เดือน</span>
         </div>
+
         <p class="note">
-          ติ๊กเมื่อโอนเงินให้เพื่อนครบตามยอดของเดือนนั้นแล้วเท่านั้น
-          ระบบจะคำนวณยอดหนี้คงเหลือให้อัตโนมัติ
+          ตั้งเป้าคืนหนี้เดือนละ 2,500 บาท
+          โดยรวมเงินจากรายรับประจำและเงินพาร์ทไทม์แล้ว
+          เดือนสุดท้ายจ่ายตามยอดหนี้ที่เหลือจริง ตารางนี้เป็นแผนเป้าหมาย
+          ไม่ได้ตัดยอดหนี้อัตโนมัติ
         </p>
 
         <section class="card">
-          <div class="friend-card">
-            <span>หนี้เพื่อนคนที่ 1</span>
-            <strong id="friendOne">฿6,000</strong>
-          </div>
-          <div class="friend-card">
-            <span>หนี้เพื่อนคนที่ 2</span>
-            <strong id="friendTwo">฿5,000</strong>
-          </div>
-
-          <div style="overflow-x: auto; margin-top: 12px">
+          <div style="overflow-x: auto">
             <table>
               <thead>
                 <tr>
                   <th>เดือน</th>
-                  <th class="money">เพื่อน 1</th>
-                  <th class="money">เพื่อน 2</th>
-                  <th class="money">รวม</th>
-                  <th class="check">✓</th>
+                  <th class="money">เป้าหมายคืนหนี้</th>
                 </tr>
               </thead>
-              <tbody id="debtRows"></tbody>
+              <tbody id="monthlyPlanRows"></tbody>
             </table>
           </div>
         </section>
       </section>
 
-      <!-- สรุปแผน -->
+      <!-- สรุปแผนการเงิน -->
       <section class="section">
         <div class="section-title">
-          <h2>🌷 จำแค่นี้ก็พอ</h2>
+          <h2>📊 สรุปแผนการเงิน</h2>
         </div>
+
         <section class="card">
           <div class="money-plan">
+            <div class="money-box">
+              <span>รายรับประจำ</span>
+              <strong>6,000</strong>
+            </div>
+
+            <div class="money-box">
+              <span>รายรับพาร์ทไทม์</span>
+              <strong>3,200</strong>
+            </div>
+
             <div class="money-box">
               <span>ค่าห้อง</span>
               <strong>2,000</strong>
             </div>
+
             <div class="money-box">
-              <span>คืนหนี้</span>
-              <strong>1,500</strong>
-            </div>
-            <div class="money-box">
-              <span>เงินใช้</span>
+              <span>คืนหนี้รวม</span>
               <strong>2,500</strong>
             </div>
+
+            <div class="money-box">
+              <span>เงินกินและใช้รวม</span>
+              <strong>3,700</strong>
+            </div>
+
+            <div class="money-box">
+              <span>เงินเก็บ</span>
+              <strong>1,000</strong>
+            </div>
           </div>
+
           <div class="tip">
-            <strong>กติกาของเรา ♡</strong><br />
-            1. กันค่าห้องไว้ก่อนเสมอ<br />
-            2. แบ่งเงินกินและใช้ให้พอทั้งเดือน<br />
-            3. คืนหนี้ตามตาราง ไม่ต้องฝืนจ่ายเกินกำลัง<br />
-            4. ถ้ามีเงินพิเศษ ค่อยนำไปโปะหนี้เพิ่ม
+            <strong>กติกาของเรา ♡</strong>
+            <br />
+            1. กันค่าห้อง 2,000 บาทจากเงินประจำไว้ก่อนเสมอ
+            <br />
+            2. คืนหนี้จากเงินประจำเดือนละ 1,500 บาท
+            <br />
+            3. เพิ่มเงินคืนหนี้จากพาร์ทไทม์อีก 1,000 บาท
+            <br />
+            4. ตั้งเป้าคืนเพื่อนรวมเดือนละ 2,500 บาท
+            <br />
+            5. เงินกินและใช้จากเงินประจำ 2,500 บาท
+            <br />
+            6. เพิ่มเงินกินและใช้จากพาร์ทไทม์อีก 1,200 บาท
+            <br />
+            7. เก็บเงินสำรองจากพาร์ทไทม์ 1,000 บาท
+            <br />
+            8. อัปเดตยอดคืนสะสมของเพื่อนทุกครั้งที่โอนเงิน
           </div>
         </section>
       </section>
 
+      <!-- ปุ่มจัดการข้อมูล -->
       <div class="actions">
         <button id="exportBtn">⬇ สำรองข้อมูล</button>
-        <button class="danger" id="resetBtn">↺ รีเซ็ตเครื่องหมาย</button>
+        <button class="danger" id="resetBtn">↺ ล้างข้อมูลที่กรอก</button>
       </div>
 
       <footer>
-        My Money Plan ♡<br />
+        My Money Plan ♡
+        <br />
         ข้อมูลจะถูกบันทึกไว้ในเบราว์เซอร์นี้โดยอัตโนมัติ
       </footer>
     </main>
 
     <script>
-      const STORAGE_KEY = "simple-money-plan-v1";
+      const STORAGE_KEY = "simple-money-plan-v2";
 
-      const debtPlans = [
-        { month: "ธ.ค. 2569", one: 1500, two: 1000 },
-        { month: "ม.ค. 2570", one: 900, two: 600 },
-        { month: "ก.พ. 2570", one: 900, two: 600 },
-        { month: "มี.ค. 2570", one: 900, two: 600 },
-        { month: "เม.ย. 2570", one: 900, two: 600 },
-        { month: "พ.ค. 2570", one: 900, two: 600 },
-        { month: "มิ.ย. 2570", one: 0, two: 1000 },
-      ];
+      const STARTING_DEBT_ONE = 6000;
+      const STARTING_DEBT_TWO = 5000;
 
-      const weeklyPlans = [];
+      const MONTHLY_INCOME = 6000;
+      const MONTHLY_RENT = 2000;
+      const MONTHLY_DEBT_TARGET = 2500;
 
-      for (let week = 1; week <= 4; week++) {
-        weeklyPlans.push({
-          id: "wed-" + week,
-          label: "พุธ " + week,
-          income: 500,
-          rent: 125,
-          debt: 200,
-          spend: 175,
-        });
+      const PART_TIME_INCOME = 3200;
+      const PART_TIME_DEBT = 1000;
+      const PART_TIME_SPEND = 1200;
+      const PART_TIME_SAVING = 1000;
 
-        weeklyPlans.push({
-          id: "sun-" + week,
-          label: "อาทิตย์ " + week,
-          income: 1000,
-          rent: 375,
-          debt: 175,
-          spend: 450,
-        });
+      const $ = (id) => document.getElementById(id);
+
+      const money = (value) => "฿" + Math.round(value).toLocaleString("th-TH");
+
+      // ตรวจสอบตัวเลขยอดสะสม
+      function numberValue(value) {
+        const n = Number(value);
+        return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
       }
 
       function emptyState() {
         return {
-          weeks: [],
-          months: [],
-          parttime: false,
+          paidOne: 0,
+          paidTwo: 0,
         };
       }
 
+      // โหลดข้อมูลเดิม
       function loadState() {
         try {
           const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-          return saved ? { ...emptyState(), ...saved } : emptyState();
-        } catch {
+
+          if (!saved || typeof saved !== "object") {
+            return emptyState();
+          }
+
+          return {
+            paidOne: saved.paidOne ?? 0,
+            paidTwo: saved.paidTwo ?? 0,
+          };
+        } catch (error) {
+          console.error("โหลดข้อมูลไม่สำเร็จ:", error);
           return emptyState();
         }
       }
 
       let state = loadState();
 
+      // ตรวจสอบยอดสะสมให้อยู่ในช่วงหนี้ตั้งต้น
+      function normalizeState() {
+        state.paidOne = Math.min(STARTING_DEBT_ONE, numberValue(state.paidOne));
+
+        state.paidTwo = Math.min(STARTING_DEBT_TWO, numberValue(state.paidTwo));
+      }
+
+      // บันทึกข้อมูล
       function saveState() {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        normalizeState();
+
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          return true;
+        } catch (error) {
+          console.error("บันทึกข้อมูลไม่สำเร็จ:", error);
+
+          $("saveStatus").textContent =
+            "ไม่สามารถบันทึกข้อมูลได้ กรุณาตรวจสอบเบราว์เซอร์";
+
+          return false;
+        }
       }
 
-      function money(value) {
-        return "฿" + value.toLocaleString("th-TH");
+      // คำนวณหนี้คงเหลือทั้งหมด
+      function getRemainingDebt() {
+        const remainingOne = STARTING_DEBT_ONE - state.paidOne;
+        const remainingTwo = STARTING_DEBT_TWO - state.paidTwo;
+
+        return remainingOne + remainingTwo;
       }
 
-      /* ตารางรับเงินรายสัปดาห์ */
+      // ตารางแบ่งเงินรายสัปดาห์
       function renderWeeks() {
-        const root = document.getElementById("weeklyRows");
+        const weeklyPlans = [];
 
-        root.innerHTML = weeklyPlans
-          .map((item) => {
-            const checked = state.weeks.includes(item.id);
-
-            return `
-      <tr>
-        <td>${item.label}</td>
-        <td class="money">${item.income.toLocaleString("th-TH")}</td>
-        <td class="money">${item.rent}</td>
-        <td class="money">${item.debt}</td>
-        <td class="money">${item.spend}</td>
-        <td class="check">
-          <input type="checkbox"
-            data-week="${item.id}"
-            aria-label="เช็ก ${item.label}"
-            ${checked ? "checked" : ""}>
-        </td>
-      </tr>
-    `;
-          })
-          .join("");
-
-        root.querySelectorAll("[data-week]").forEach((input) => {
-          input.addEventListener("change", (event) => {
-            const id = event.target.dataset.week;
-
-            if (event.target.checked) {
-              if (!state.weeks.includes(id)) state.weeks.push(id);
-            } else {
-              state.weeks = state.weeks.filter((item) => item !== id);
-            }
-
-            saveState();
+        for (let week = 1; week <= 4; week++) {
+          weeklyPlans.push({
+            label: "พุธ " + week,
+            income: 500,
+            rent: 125,
+            debt: 125,
+            spend: 250,
           });
-        });
+
+          weeklyPlans.push({
+            label: "อาทิตย์ " + week,
+            income: 1000,
+            rent: 375,
+            debt: 250,
+            spend: 375,
+          });
+        }
+
+        $("weeklyRows").innerHTML = weeklyPlans
+          .map(
+            (item) => `
+          <tr>
+            <td>${item.label}</td>
+            <td class="money">${item.income.toLocaleString("th-TH")}</td>
+            <td class="money">${item.rent.toLocaleString("th-TH")}</td>
+            <td class="money">${item.debt.toLocaleString("th-TH")}</td>
+            <td class="money">${item.spend.toLocaleString("th-TH")}</td>
+          </tr>
+        `,
+          )
+          .join("");
       }
 
-      /* ตารางคืนหนี้ */
-      function renderDebtTable() {
-        const root = document.getElementById("debtRows");
+      // แสดงยอดหนี้และคำนวณความคืบหน้าอัตโนมัติ
+      function renderDebt() {
+        const remainingOne = STARTING_DEBT_ONE - state.paidOne;
 
-        root.innerHTML = debtPlans
-          .map((item, index) => {
-            const checked = state.months.includes(index);
-            const total = item.one + item.two;
+        const remainingTwo = STARTING_DEBT_TWO - state.paidTwo;
 
-            return `
-      <tr>
-        <td>
-          <span class="month-name">${item.month}</span>
-          <span class="month-status ${checked ? "done" : ""}">
-            ${checked ? "จ่ายแล้ว" : "รอจ่าย"}
-          </span>
-        </td>
-        <td class="money">${item.one.toLocaleString("th-TH")}</td>
-        <td class="money">${item.two.toLocaleString("th-TH")}</td>
-        <td class="money">${total.toLocaleString("th-TH")}</td>
-        <td class="check">
-          <input type="checkbox"
-            data-month="${index}"
-            aria-label="จ่ายหนี้เดือน ${item.month} แล้ว"
-            ${checked ? "checked" : ""}>
-        </td>
-      </tr>
-    `;
-          })
-          .join("");
+        const totalDebt = STARTING_DEBT_ONE + STARTING_DEBT_TWO;
 
-        root.querySelectorAll("[data-month]").forEach((input) => {
-          input.addEventListener("change", (event) => {
-            const index = Number(event.target.dataset.month);
+        const totalPaid = state.paidOne + state.paidTwo;
 
-            if (event.target.checked) {
-              if (!state.months.includes(index)) state.months.push(index);
-            } else {
-              state.months = state.months.filter((item) => item !== index);
-            }
+        const remaining = remainingOne + remainingTwo;
 
-            saveState();
-            renderDebtSummary();
-            renderDebtTable();
-          });
-        });
-      }
-
-      /* คำนวณหนี้คงเหลือ */
-      function renderDebtSummary() {
-        const paidOne = debtPlans.reduce((sum, item, index) => {
-          return sum + (state.months.includes(index) ? item.one : 0);
-        }, 0);
-
-        const paidTwo = debtPlans.reduce((sum, item, index) => {
-          return sum + (state.months.includes(index) ? item.two : 0);
-        }, 0);
-
-        const totalPaid = paidOne + paidTwo;
-        const totalDebt = 11000;
-        const remaining = Math.max(0, totalDebt - totalPaid);
         const percent = Math.round((totalPaid / totalDebt) * 100);
 
-        document.getElementById("remaining").textContent = money(remaining);
-        document.getElementById("paidText").textContent =
-          "จ่ายแล้ว " + money(totalPaid);
-        document.getElementById("percent").textContent = percent + "%";
-        document.getElementById("progressBar").style.width = percent + "%";
+        $("remaining").textContent = money(remaining);
 
-        document.getElementById("friendOne").textContent = money(
-          Math.max(0, 6000 - paidOne),
-        );
+        $("paidText").textContent = "คืนไปแล้ว " + money(totalPaid);
 
-        document.getElementById("friendTwo").textContent = money(
-          Math.max(0, 5000 - paidTwo),
-        );
+        $("percent").textContent = percent + "%";
+
+        $("progressBar").style.width = percent + "%";
+
+        $("friendOne").textContent = money(remainingOne);
+        $("friendTwo").textContent = money(remainingTwo);
+
+        $("oneHelp").textContent =
+          "คืนไปแล้ว " +
+          money(state.paidOne) +
+          " · เหลือหนี้ " +
+          money(remainingOne);
+
+        $("twoHelp").textContent =
+          "คืนไปแล้ว " +
+          money(state.paidTwo) +
+          " · เหลือหนี้ " +
+          money(remainingTwo);
       }
 
-      /* พาร์ทไทม์ */
-      const parttimeCheck = document.getElementById("parttimeCheck");
+      // แผนคืนหนี้รายเดือน
+      function renderMonthlyPlan() {
+        const monthNames = [
+          "ธ.ค. 2569",
+          "ม.ค. 2570",
+          "ก.พ. 2570",
+          "มี.ค. 2570",
+          "เม.ย. 2570",
+          "พ.ค. 2570",
+          "มิ.ย. 2570",
+          "ก.ค. 2570",
+          "ส.ค. 2570",
+          "ก.ย. 2570",
+        ];
 
-      parttimeCheck.addEventListener("change", (event) => {
-        state.parttime = event.target.checked;
-        saveState();
-      });
+        let remaining = getRemainingDebt();
+        let index = 0;
+        const rows = [];
 
-      /* รีเซ็ตเครื่องหมายทั้งหมด */
-      document.getElementById("resetBtn").addEventListener("click", () => {
+        while (remaining > 0 && index < monthNames.length) {
+          const payment = Math.min(MONTHLY_DEBT_TARGET, remaining);
+
+          rows.push(`
+        <tr>
+          <td>${monthNames[index]}</td>
+          <td class="money">${money(payment)}</td>
+        </tr>
+      `);
+
+          remaining -= payment;
+          index++;
+        }
+
+        if (rows.length === 0) {
+          rows.push(`
+        <tr>
+          <td colspan="2">คืนหนี้ครบแล้ว ♡</td>
+        </tr>
+      `);
+        }
+
+        $("monthlyPlanRows").innerHTML = rows.join("");
+
+        $("monthlyPlanTag").textContent =
+          index > 0 ? index + " เดือนโดยประมาณ" : "คืนครบแล้ว";
+      }
+
+      // แสดงข้อมูลทั้งหมด
+      function renderAll() {
+        normalizeState();
+
+        // ช่องกรอกเป็นช่องบันทึกรายการ ไม่ใช่ยอดสะสม
+        $("paidOne").value = "";
+        $("paidTwo").value = "";
+
+        renderWeeks();
+        renderDebt();
+        renderMonthlyPlan();
+      }
+
+      // บันทึกยอดคืนเพื่อนแต่ละครั้ง
+      function handleNumberInput(field, max) {
+        const input = $(field);
+
+        function recordPayment() {
+          const rawValue = input.value.trim();
+
+          if (rawValue === "") return;
+
+          const amount = Number(rawValue);
+
+          // ต้องเป็นจำนวนเต็มเท่านั้น
+          if (!Number.isFinite(amount) || !Number.isInteger(amount)) {
+            $("saveStatus").textContent = "กรุณากรอกจำนวนเงินเป็นจำนวนเต็ม";
+
+            return;
+          }
+
+          // คำนวณยอดสะสมใหม่
+          const newTotal = state[field] + amount;
+
+          // ตรวจสอบยอดคืนสะสม
+          if (newTotal < 0 || newTotal > max) {
+            $("saveStatus").textContent =
+              "ยอดสะสมต้องอยู่ระหว่าง ฿0 ถึง " + money(max);
+
+            return;
+          }
+
+          // บันทึกยอดใหม่
+          const oldTotal = state[field];
+          state[field] = newTotal;
+
+          // หากบันทึกลงเครื่องไม่สำเร็จ ให้คืนค่าเดิม
+          if (!saveState()) {
+            state[field] = oldTotal;
+            return;
+          }
+
+          // คำนวณหน้าจอใหม่ทันที
+          renderDebt();
+          renderMonthlyPlan();
+
+          // ล้างช่องกรอกหลังบันทึกสำเร็จ
+          input.value = "";
+
+          if (amount > 0) {
+            $("saveStatus").textContent =
+              "เพิ่มยอดคืน " + money(amount) + " เรียบร้อยแล้ว";
+          } else if (amount < 0) {
+            $("saveStatus").textContent =
+              "ปรับลดยอดคืน " + money(Math.abs(amount)) + " เรียบร้อยแล้ว";
+          } else {
+            $("saveStatus").textContent = "ไม่มีการเปลี่ยนแปลงยอดคืน";
+          }
+        }
+
+        // กด Enter เพื่อบันทึกรายการ
+        input.addEventListener("keydown", (event) => {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            recordPayment();
+          }
+        });
+      }
+
+      // ผูกคำสั่งเพียงครั้งเดียว
+      handleNumberInput("paidOne", STARTING_DEBT_ONE);
+      handleNumberInput("paidTwo", STARTING_DEBT_TWO);
+
+      // ล้างข้อมูลยอดคืนหนี้
+      $("resetBtn").addEventListener("click", () => {
         const confirmed = confirm(
-          "ต้องการรีเซ็ตเครื่องหมายทั้งหมดใช่ไหม? ยอดหนี้จะกลับไปเริ่มต้น 11,000 บาท",
+          "ต้องการล้างยอดคืนหนี้ที่กรอกทั้งหมดใช่ไหม?\n" +
+            "ยอดหนี้จะกลับเป็น 11,000 บาท",
         );
 
         if (!confirmed) return;
 
         state = emptyState();
-        saveState();
-        renderAll();
+
+        if (saveState()) {
+          renderAll();
+
+          $("saveStatus").textContent =
+            "ล้างข้อมูลเรียบร้อยแล้ว ยอดหนี้กลับเป็น ฿11,000";
+        }
       });
 
-      /* ดาวน์โหลดข้อมูลสำรอง */
-      document.getElementById("exportBtn").addEventListener("click", () => {
+      // สำรองข้อมูล JSON
+      $("exportBtn").addEventListener("click", () => {
         const backup = {
           ...state,
+
           exportedAt: new Date().toISOString(),
-          debtPlan: debtPlans,
+
           startingDebt: {
-            friend1: 6000,
-            friend2: 5000,
+            friend1: STARTING_DEBT_ONE,
+            friend2: STARTING_DEBT_TWO,
           },
+
+          monthlyDebtTarget: MONTHLY_DEBT_TARGET,
+
+          monthlyIncome: MONTHLY_INCOME,
+          monthlyRent: MONTHLY_RENT,
+
+          partTime: {
+            income: PART_TIME_INCOME,
+            debt: PART_TIME_DEBT,
+            spending: PART_TIME_SPEND,
+            saving: PART_TIME_SAVING,
+          },
+
+          note: "paidOne และ paidTwo คือยอดคืนสะสมแล้ว",
         };
 
         const blob = new Blob([JSON.stringify(backup, null, 2)], {
@@ -846,19 +1014,16 @@
 
         link.href = url;
         link.download = "my-money-plan-backup.json";
-        link.click();
 
-        URL.revokeObjectURL(url);
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
       });
 
-      /* แสดงผลทั้งหมด */
-      function renderAll() {
-        renderWeeks();
-        renderDebtTable();
-        renderDebtSummary();
-        parttimeCheck.checked = state.parttime;
-      }
-
+      // เริ่มต้นระบบ
+      normalizeState();
       renderAll();
     </script>
   </body>
