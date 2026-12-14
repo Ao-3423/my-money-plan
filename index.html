@@ -448,13 +448,13 @@
       <!-- บันทึกยอดคืนเพื่อน -->
       <section class="section">
         <div class="section-title">
-          <h2>💌 บันทึกยอดที่คืนเพื่อนไปแล้ว</h2>
-          <span class="tag">กรอกยอดสะสม</span>
+          <h2>💌 บันทึกยอดคืนเพื่อน</h2>
+          <span class="tag">กรอกยอดที่คืนเพิ่ม</span>
         </div>
 
         <p class="note">
-          กรอกยอดรวมที่เคยคืนให้แต่ละคนไปแล้ว
-          ระบบจะนำไปหักจากยอดหนี้ตั้งต้นทันที สามารถแก้ตัวเลขได้หากกรอกผิด
+          กรอกยอดเงินที่คืนเพิ่มให้แต่ละคน แล้วกดบันทึก
+          ระบบจะคำนวณยอดหนี้คงเหลือให้อัตโนมัติ
         </p>
 
         <section class="card">
@@ -465,20 +465,30 @@
             </div>
 
             <label class="field-label" for="paidOne">
-              ยอดที่คืนเพื่อนคนที่ 1 ไปแล้ว
+              ยอดที่คืนเพื่อนคนที่ 1
             </label>
 
-            <div class="input-wrap friend-input">
-              <input
-                class="money-input paid-input"
-                id="paidOne"
-                type="number"
-                min="0"
-                max="6000"
-                step="1"
-                inputmode="numeric"
-                placeholder="0"
-              />
+            <div class="payment-row">
+              <div class="input-wrap friend-input">
+                <input
+                  class="money-input paid-input"
+                  id="paidOne"
+                  type="number"
+                  min="0"
+                  max="6000"
+                  step="1"
+                  inputmode="numeric"
+                  placeholder="กรอกจำนวนเงิน"
+                />
+              </div>
+
+              <button
+                type="button"
+                class="save-btn"
+                onclick="recordPayment('paidOne')"
+              >
+                💾 บันทึก
+              </button>
             </div>
 
             <div class="small-help" id="oneHelp">
@@ -493,20 +503,30 @@
             </div>
 
             <label class="field-label" for="paidTwo">
-              ยอดที่คืนเพื่อนคนที่ 2 ไปแล้ว
+              ยอดที่คืนเพื่อนคนที่ 2
             </label>
 
-            <div class="input-wrap friend-input">
-              <input
-                class="money-input paid-input"
-                id="paidTwo"
-                type="number"
-                min="0"
-                max="5000"
-                step="1"
-                inputmode="numeric"
-                placeholder="0"
-              />
+            <div class="payment-row">
+              <div class="input-wrap friend-input">
+                <input
+                  class="money-input paid-input"
+                  id="paidTwo"
+                  type="number"
+                  min="0"
+                  max="5000"
+                  step="1"
+                  inputmode="numeric"
+                  placeholder="กรอกจำนวนเงิน"
+                />
+              </div>
+
+              <button
+                type="button"
+                class="save-btn"
+                onclick="recordPayment('paidTwo')"
+              >
+                💾 บันทึก
+              </button>
             </div>
 
             <div class="small-help" id="twoHelp">
@@ -515,14 +535,49 @@
           </div>
 
           <div class="tip">
-            ตัวเลขสองช่องนี้คือยอดคืนสะสมทั้งหมด
-            ไม่ใช่ยอดที่จะจ่ายเพิ่มในเดือนนี้ เมื่อแก้ไขตัวเลข
-            ระบบจะคำนวณหนี้คงเหลือใหม่ทันที
+            กรอกยอดที่คืนเพิ่มในครั้งนี้ ระบบจะนำไปบวกกับยอดคืนสะสมเดิม
+            และคำนวณหนี้คงเหลือใหม่ทันที ♡
           </div>
 
           <div class="status" id="saveStatus" aria-live="polite"></div>
         </section>
       </section>
+
+      <style>
+        .payment-row {
+          display: flex;
+          align-items: center;
+          gap: 9px;
+          margin-top: 8px;
+        }
+
+        .payment-row .input-wrap {
+          flex: 1;
+          min-width: 0;
+          margin-top: 0;
+        }
+
+        .save-btn {
+          flex-shrink: 0;
+          background: #6b91df;
+          color: white;
+          border: none;
+          border-radius: 11px;
+          padding: 12px 16px;
+          font-size: 12px;
+          font-weight: 700;
+          min-height: 45px;
+        }
+
+        .save-btn:hover {
+          background: #6b91df;
+          color: white;
+        }
+
+        .save-btn:active {
+          transform: scale(0.97);
+        }
+      </style>
 
       <!-- เงินพาร์ทไทม์ -->
       <section class="section">
@@ -890,74 +945,38 @@
       }
 
       // บันทึกยอดคืนเพื่อนแต่ละครั้ง
-      function handleNumberInput(field, max) {
+      function recordPayment(field) {
         const input = $(field);
+        const amount = Number(input.value.trim());
 
-        function recordPayment() {
-          const rawValue = input.value.trim();
+        const max = field === "paidOne" ? STARTING_DEBT_ONE : STARTING_DEBT_TWO;
 
-          if (rawValue === "") return;
-
-          const amount = Number(rawValue);
-
-          // ต้องเป็นจำนวนเต็มเท่านั้น
-          if (!Number.isFinite(amount) || !Number.isInteger(amount)) {
-            $("saveStatus").textContent = "กรุณากรอกจำนวนเงินเป็นจำนวนเต็ม";
-
-            return;
-          }
-
-          // คำนวณยอดสะสมใหม่
-          const newTotal = state[field] + amount;
-
-          // ตรวจสอบยอดคืนสะสม
-          if (newTotal < 0 || newTotal > max) {
-            $("saveStatus").textContent =
-              "ยอดสะสมต้องอยู่ระหว่าง ฿0 ถึง " + money(max);
-
-            return;
-          }
-
-          // บันทึกยอดใหม่
-          const oldTotal = state[field];
-          state[field] = newTotal;
-
-          // หากบันทึกลงเครื่องไม่สำเร็จ ให้คืนค่าเดิม
-          if (!saveState()) {
-            state[field] = oldTotal;
-            return;
-          }
-
-          // คำนวณหน้าจอใหม่ทันที
-          renderDebt();
-          renderMonthlyPlan();
-
-          // ล้างช่องกรอกหลังบันทึกสำเร็จ
-          input.value = "";
-
-          if (amount > 0) {
-            $("saveStatus").textContent =
-              "เพิ่มยอดคืน " + money(amount) + " เรียบร้อยแล้ว";
-          } else if (amount < 0) {
-            $("saveStatus").textContent =
-              "ปรับลดยอดคืน " + money(Math.abs(amount)) + " เรียบร้อยแล้ว";
-          } else {
-            $("saveStatus").textContent = "ไม่มีการเปลี่ยนแปลงยอดคืน";
-          }
+        if (input.value.trim() === "" || !Number.isInteger(amount)) {
+          $("saveStatus").textContent = "กรุณากรอกจำนวนเงินให้ถูกต้อง";
+          return;
         }
 
-        // กด Enter เพื่อบันทึกรายการ
-        input.addEventListener("keydown", (event) => {
-          if (event.key === "Enter") {
-            event.preventDefault();
-            recordPayment();
-          }
-        });
-      }
+        const newTotal = state[field] + amount;
 
-      // ผูกคำสั่งเพียงครั้งเดียว
-      handleNumberInput("paidOne", STARTING_DEBT_ONE);
-      handleNumberInput("paidTwo", STARTING_DEBT_TWO);
+        if (newTotal < 0 || newTotal > max) {
+          $("saveStatus").textContent = "ยอดคืนเกินยอดหนี้ที่กำหนด";
+          return;
+        }
+
+        const oldTotal = state[field];
+        state[field] = newTotal;
+
+        if (!saveState()) {
+          state[field] = oldTotal;
+          return;
+        }
+
+        renderDebt();
+        renderMonthlyPlan();
+
+        input.value = "";
+        $("saveStatus").textContent = "บันทึกยอดคืนเรียบร้อยแล้ว ♡";
+      }
 
       // ล้างข้อมูลยอดคืนหนี้
       $("resetBtn").addEventListener("click", () => {
